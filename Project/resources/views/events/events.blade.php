@@ -31,10 +31,11 @@
             </select>
 
             <button type="submit">Filter</button>
-            <a href="{{ url('/events') }}">Reset</a>
+            <a href="{{ url('/events') }}" class="button">Reset</a>
         </form>
-
-        <a href="{{ url('/events/create') }}">Nieuw event</a>
+        <div >
+            <a class="button" href="{{ url('/events/create') }}">Nieuw event</a>
+        </div>
     </div>
 
     @include('partials.event_table')
