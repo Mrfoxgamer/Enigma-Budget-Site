@@ -65,6 +65,38 @@ class EventController extends Controller
             'type' => $data['type'] ?? null,
             'profit_loss' => $data['profit_loss'] ?? 0,
             'idea_from' => $data['idea_from'] ?? null,
+            'status' => strtotime($data['event_date']) < time() ? 'Afgerond' : 'Aankomend',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('events.index')->with('success', 'Event aangemaakt.');
+    }
+
+    public function create_draft()
+    {
+        return view('drafts.create');
+    }
+
+    public function store_draft(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'event_date' => 'required|date',
+            'type' => 'nullable|string|max:100',
+            'profit_loss' => 'nullable|numeric',
+            'idea_from' => 'nullable|string|max:255',
+        ]);
+
+        DB::table('events')->insert([
+            'name' => $data['name'],
+            'location' => $data['location'] ?? null,
+            'event_date' => $data['event_date'],
+            'type' => $data['type'] ?? null,
+            'profit_loss' => $data['profit_loss'] ?? 0,
+            'idea_from' => $data['idea_from'] ?? null,
+            'status' => 'draft',
             'created_at' => now(),
             'updated_at' => now(),
         ]);

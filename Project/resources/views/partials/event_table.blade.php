@@ -9,6 +9,7 @@
                 <th>Type's</th>
                 <th>Winst/verlies</th>
                 <th>Idee van</th>
+                <th>Status</th>
             </tr>
         </thead>
         <tbody>
@@ -22,6 +23,7 @@
                         € {{ number_format((float) $event->profit_loss, 2, ',', '.') }}
                     </td>
                     <td>{{ $event->idea_from }}</td>
+                    <td>{{ $event->status }}</td>
                 </tr>
             @empty
                 <tr>

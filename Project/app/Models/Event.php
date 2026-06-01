@@ -13,6 +13,7 @@ class Event extends Model
         'type',
         'profit_loss',
         'idea_from',
+        'status',
     ];
 
     protected $casts = [

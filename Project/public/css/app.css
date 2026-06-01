@@ -6,8 +6,8 @@ html, body {
     margin: 0;
     min-height: 100%;
     font-family: Arial, sans-serif;
-    background: linear-gradient(to right, #187a04 15%, #1d1b1b 40%, #6e6e6e 85%);
-    color: #111827;
+    background: linear-gradient(to right, #187a04 10%, #000000 15% 85%, #6e6e6e 90% 100%);
+    color: #eaebc1;
 }
 
 a {
@@ -15,7 +15,8 @@ a {
 }
 
 .page-content {
-    padding: 24px;
+    padding: 2rem 15%;
+    center-content: true;
 }
 
 .topbar {
