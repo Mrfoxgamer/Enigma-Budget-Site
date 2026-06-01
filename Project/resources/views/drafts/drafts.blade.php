@@ -7,4 +7,6 @@
     <h1>Dashboard</h1>
     <p>Welkom, {{ auth()->user()->name ?? 'user' }}.</p>
     <p>Hier kun je een overzicht vinden van al je drafts.</p>
+
+    @include('partials.draft_table')
 @endsection

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\DraftController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -44,9 +45,9 @@ Route::post('/logout', function (Request $request) {
 Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     
-    Route::view('/drafts', 'drafts.drafts')->name('drafts.index');
-    Route::get('/drafts/create', [EventController::class, 'create'])->name('drafts.create');
-    Route::post('/drafts', [EventController::class, 'store'])->name('drafts.store');
+    Route::get('/drafts', [DraftController::class, 'index'])->name('drafts.index');
+    Route::get('/drafts/create', [DraftController::class, 'create'])->name('drafts.create');
+    Route::post('/drafts', [DraftController::class, 'store'])->name('drafts.store');
 
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
     Route::get('/events/create', [EventController::class, 'create'])->name('events.create');

@@ -18,11 +18,13 @@ return new class extends Migration
             $table->decimal('profit_loss', 10, 2)->default(0);
             $table->string('idea_from')->nullable();
             $table->timestamps();
+            $table->string('status')->default('Draft');
         });
     }
 
     public function down(): void
     {
         Schema::dropIfExists('events');
+        Schema::dropIfExists('drafts');
     }
 };
