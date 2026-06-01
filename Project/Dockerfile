@@ -7,21 +7,34 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+FROM composer:2 AS vendor
 WORKDIR /app
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs --prefer-dist
 
+# copy full project so path repos / scripts that need files won't fail
 COPY . .
+
+# safer install for CI/container builds
+RUN composer install \
+    --no-dev \
+    --optimize-autoloader \
+    --prefer-dist \
+    --no-interaction \
+    --no-progress \
+    --ignore-platform-reqs \
+    --no-scripts \
+    --no-plugins
 
 FROM php:8.4-fpm AS runtime
 
 # install only runtime deps if needed (keep minimal)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libzip4 \
+    libzip-dev unzip \
+    && docker-php-ext-install pdo pdo_mysql zip \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www
-COPY --from=builder /app /var/www
+COPY . .
+COPY --from=vendor /app/vendor /var/www/vendor
 
 USER www-data
 CMD ["php-fpm"]
