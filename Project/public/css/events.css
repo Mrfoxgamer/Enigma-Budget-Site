@@ -5,6 +5,8 @@
     gap: 16px;
     margin: 20px 0;
     flex-wrap: wrap;
+    background: #686868;
+    padding: 2rem;
 }
 
 .events-filters {
@@ -35,6 +37,7 @@
     text-decoration: none;
     font-weight: 700;
     cursor: pointer;
+    background: rgb(10, 74, 19);
 }
 
 .button-primary {
