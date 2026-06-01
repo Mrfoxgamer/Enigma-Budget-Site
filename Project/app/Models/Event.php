@@ -1,5 +1,3 @@
-php
-// filepath: c:\Users\Jelle\Desktop\Enigma\Enigma-Budget-Site\Project\app\Models\Event.php
 <?php
 
 namespace App\Models;
