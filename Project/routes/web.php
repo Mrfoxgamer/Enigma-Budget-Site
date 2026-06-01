@@ -43,11 +43,16 @@ Route::post('/logout', function (Request $request) {
 
 Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
-    Route::view('/drafts', 'drafts')->name('drafts');
-    Route::view('/admin/dashboard', 'admin_dashboard')->name('admin.dashboard');
+    
+    Route::view('/drafts', 'drafts.drafts')->name('drafts.index');
+    Route::get('/drafts/create', [EventController::class, 'create'])->name('drafts.create');
+    Route::post('/drafts', [EventController::class, 'store'])->name('drafts.store');
 
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::view('/events/create', 'events.create')->name('events.create');
+    Route::get('/events/create', [EventController::class, 'create'])->name('events.create');
+    Route::post('/events', [EventController::class, 'store'])->name('events.store');
+
+     Route::view('/admin/dashboard', 'admin_dashboard')->name('admin.dashboard');
 });
 
 
