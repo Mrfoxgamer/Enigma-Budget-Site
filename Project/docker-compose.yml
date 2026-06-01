@@ -26,7 +26,7 @@ services:
       - enigma-net
 
   mariadb:
-    image: mariadb:10.6
+    image: mariadb:latest
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_DATABASE}
